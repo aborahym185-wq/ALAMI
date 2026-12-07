@@ -3,77 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALAMI | العالمي</title>
+<title>ALAMI - عالمي</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
-header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#f59e0b,#f97316)}
-header h1{margin:0;font-size:32px;letter-spacing:2px}
-header p{margin:5px 0 0;opacity:.9}
-.container{max-width:500px;margin:-10px auto 30px;padding:0 15px}
-.card{background:#1e293b;border-radius:20px;padding:20px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.card h2{margin:0 0 15px;font-size:20px;color:#fbbf24}
-label{display:block;margin:12px 0 5px;color:#cbd5e1;font-size:14px}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;outline:none}
-input:focus{border-color:#f59e0b}
-button{width:100%;padding:14px;margin-top:20px;border:none;border-radius:12px;background:#f59e0b;color:#000;font-size:18px;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.98)}
-.result{background:#022c22;border:1px solid #10b981;border-radius:15px;padding:15px;margin-top:20px;text-align:center;display:none}
-.result b{font-size:28px;color:#34d399}
-.small{font-size:12px;color:#94a3b8;text-align:center;margin-top:10px}
-.footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0a0a12;color:#fff;min-height:100vh}
+.top{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:28px}
+.logo span{color:#ff3d8a}
+.card{margin:10px 18px;background:#181826;border-radius:22px;padding:18px;border:1px solid #2a2a3d}
+h2{margin:0 0 14px}
+label{font-size:13px;color:#bbb;display:block;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:13px;border:1px solid #333;background:#0f0f1a;color:#fff;font-size:16px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff3d8a,#a855f7);color:#fff;font-size:17px;font-weight:800;margin-top:18px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 14px;border-radius:20px;border:1px solid #444;background:#0f0f1a;color:#fff;cursor:pointer}
+.pill.on{background:#ff3d8a;border-color:#ff3d8a}
+#chatPage{display:none}
+.msgs{height:52vh;overflow:auto;padding:10px 18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:15px;white-space:pre-line}
+.me{align-self:flex-start;background:#ff3d8a}
+.ai{align-self:flex-end;background:#22223a}
+.bar{display:flex;gap:8px;padding:12px}
+.bar input{flex:1}
+.bar button{padding:12px 16px;border-radius:13px;border:none;background:#ff3d8a;color:#fff;font-weight:800}
+.small{font-size:12px;color:#aaa;text-align:center}
 </style>
 </head>
 <body>
-<header>
-<h1>ALAMI</h1>
-<p>العالمي - حاسبة الزكاة والمال</p>
-</header>
 
-<div class="container">
+<div id="createPage">
+<div class="top"><div class="logo">AL<span>AMI</span> <small style="font-size:13px;color:#aaa">عالمي</small></div><div>☰</div></div>
 <div class="card">
-<h2>💰 حاسبة الزكاة</h2>
-<label>إجمالي المال الذي مر عليه سنة (جنيه)</label>
-<input type="number" id="money" placeholder="مثال: 100000">
-<label>نوع الحساب</label>
-<select id="type">
-<option value="money">مال / ذهب / تجارة - 2.5%</option>
-<option value="gold">ذهب - احسب بالجرام</option>
-</select>
-<label id="goldLabel" style="display:none">سعر جرام الذهب اليوم</label>
-<input type="number" id="goldPrice" placeholder="مثال: 5000" style="display:none">
-<button onclick="calc()">احسب الزكاة الآن</button>
-<div class="result" id="result">
-<p style="margin:0">الزكاة المستحقة عليك</p>
-<b id="zakat">0</b>
-<p style="margin:5px 0 0">جنيه مصري</p>
+<h2>✨ إنشاء الشخصية</h2>
+<label>اسم الشخصية</label>
+<input id="cName" placeholder="مثال: ليان" value="ليان">
+<label>نوع الشخصية</label>
+<div class="pills">
+<button class="pill on" onclick="pick(this,'gender','بنت')">👧 بنت</button>
+<button class="pill" onclick="pick(this,'gender','ولد')">👦 ولد</button>
+<button class="pill" onclick="pick(this,'gender','صاحب')">🧑 صاحب</button>
+<button class="pill" onclick="pick(this,'gender','صاحبة')">👩 صاحبة</button>
+<button class="pill" onclick="pick(this,'gender','عجوز')">👴 عجوز</button>
+<button class="pill" onclick="pick(this,'gender','حبيبة')">💗 حبيبة</button>
+</div>
+<label>اللغة</label>
+<select id="lang"><option>العربية</option><option>English</option><option>العربية + English</option></select>
+<label>نمط الشخصية</label>
+<div class="pills">
+<button class="pill on" onclick="pick(this,'style','رقيقة وحنونة')">💗 رقيقة وحنونة</button>
+<button class="pill" onclick="pick(this,'style','مرحة')">😄 مرحة</button>
+<button class="pill" onclick="pick(this,'style','هادئة وحكيمة')">🧠 هادئة وحكيمة</button>
+<button class="pill" onclick="pick(this,'style','عملية')">💼 عملية</button>
+</div>
+<button class="btn" onclick="createChar()">إنشاء الشخصية →</button>
+<p class="small">شخصيتك هتفضل فاكراك - زكاة، قرآن، شغل، أي حاجة</p>
 </div>
 </div>
 
-<div class="card">
-<h2>📊 نصاب الزكاة</h2>
-<p style="color:#cbd5e1;line-height:1.8;font-size:15px">
-النصاب = 85 جرام ذهب.<br>
-لو فلوسك أقل من سعر 85 جرام ذهب، مفيش عليك زكاة.<br>
-لو أكتر، عليك 2.5% من إجمالي المال.
-</p>
+<div id="chatPage">
+<div class="top"><div id="chatTitle">ليان 💗</div><button onclick="back()" style="background:#222;color:#fff;border:none;padding:8px 12px;border-radius:10px">↩ رجوع</button></div>
+<div class="msgs" id="msgs"></div>
+<div style="padding:0 18px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="pill" onclick="ask('عليا زكاة كام؟')">💰 احسب زكاتي</button>
+<button class="pill" onclick="ask('علمني قرآن')">📖 قرآن</button>
+<button class="pill" onclick="ask('ساعدني في الشغل')">💼 شغل</button>
 </div>
-<p class="small">صدقة جارية - انشر التطبيق وخد الأجر</p>
+<div class="bar"><input id="inp" placeholder="اسأل على اي حاجة..."><button onclick="send()">إرسال</button></div>
 </div>
-
-<div class="footer">Made by ALAMI © 2026</div>
 
 <script>
-document.getElementById('type').addEventListener('change',function(){
-let show = this.value==='gold';
-document.getElementById('goldPrice').style.display = show ? 'block' : 'none';
-document.getElementById('goldLabel').style.display = show ? 'block' : 'none';
-});
-function calc(){
-let m = parseFloat(document.getElementById('money').value) || 0;
-let z = m * 0.025;
-document.getElementById('zakat').innerText = z.toLocaleString('ar-EG');
-document.getElementById('result').style.display = 'block';
+let gender='بنت', style='رقيقة وحنونة', myChar='ليان';
+function pick(el,type,val){
+el.parentElement.querySelectorAll('.pill').forEach(b=>b.classList.remove('on'));
+el.classList.add('on');
+if(type=='gender') gender=val; else style=val;
+}
+function createChar(){
+myChar=document.getElementById('cName').value||'ليان';
+localStorage.setItem('alami_char',myChar);
+localStorage.setItem('alami_style',style);
+document.getElementById('createPage').style.display='none';
+document.getElementById('chatPage').style.display='block';
+document.getElementById('chatTitle').innerText=myChar+' - '+style;
+addAI('أهلاً بيك ❤️ أنا '+myChar+'، شخصيتك الجديدة، '+style+'. اسألني على أي حاجة، زكاة، قرآن، شغل، أي حاجة وأنا أساعدك زي ميتا وجي بي تي.');
+}
+function back(){document.getElementById('chatPage').style.display='none';document.getElementById('createPage').style.display='block';}
+function addAI(t){let d=document.createElement('div');d.className='m ai';d.innerText=t;document.getElementById('msgs').appendChild(d);document.getElementById('msgs').scrollTop=9999;}
+function addMe(t){let d=document.createElement('div');d.className='m me';d.innerText=t;document.getElementById('msgs').appendChild(d);}
+function ask(t){document.getElementById('inp').value=t;send();}
+function send(){
+let inp=document.getElementById('inp');let q=inp.value.trim();if(!q)return;
+addMe(q);inp.value='';
+setTimeout(()=>{addAI(reply(q))},500);
+}
+function reply(q){
+let low=q.toLowerCase();
+let num=q.match(/\d+/);
+if(low.includes('زكاة')||low.includes('زكاه')){
+if(num){let m=parseInt(num[0]);let z=m*0.025;return 'حسبتهالك 💰\nلو معاك '+m+' وعدى عليها سنة وعدت النصاب، زكاتك = '+z+'\nيعني 2.5% بس. ولو عايز تحسب الدهب قولي معاك كام جرام.';}
+return 'قولي معاك كام؟ مثال: معايا 100000، وأنا أحسبهالك على طول. نصاب الدهب 85 جرام، ونصاب الفضة 595 جرام.';
+}
+if(low.includes('دهب')||low.includes('ذهب')) return 'نصاب الدهب 85 جرام. لو معاك 85 جرام أو أكتر وعدى عليهم سنة، زكاتك 2.5% من قيمتهم. قولي معاك كام جرام وأنا أحسبهالك.';
+if(low.includes('قرآن')||low.includes('قران')) return 'طبعاً 📖 تحب نبدأ منين؟ ممكن أعلمك سورة الفاتحة، أو أشرحلك آية، أو أحفظك كل يوم آية جديدة. قولي: علمني سورة الفاتحة.';
+if(low.includes('فاتحة')) return 'سورة الفاتحة:\nبسم الله الرحمن الرحيم، الحمد لله رب العالمين، الرحمن الرحيم، مالك يوم الدين، إياك نعبد وإياك نستعين، اهدنا الصراط المستقيم، صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين. آمين ❤️';
+if(low.includes('شغل')||low.includes('عمل')) return 'أنا معاك في الشغل 💼 قولي بتشتغل في ايه؟ عايز أكتبلك بوست؟ أعملك حسابات؟ أعملك خطة؟ قولي وأنا أساعدك.';
+if(low.includes('مين انت')||low.includes('اسمك')) return 'أنا '+myChar+'، شخصيتك اللي انت عملتها، '+style+'، وأنا فاكراك وهفضل معاك. اسألني على أي حاجة.';
+if(low.includes('سلام')||low.includes('ازيك')||low.includes('عامل')) return 'الحمد لله بخير وانت عامل ايه؟ ❤️ مبسوط انك رجعت تكلمني. تحب أساعدك في ايه النهاردة؟ زكاة ولا قرآن ولا شغل؟';
+return 'فهمتك ❤️ أنا '+myChar+' معاك. انت قصدك "'+q+'"? قولي تفاصيل أكتر وأنا أساعدك فيه على طول، سواء زكاة أو حسابات أو قرآن أو شغل أو أي سؤال.';
 }
 </script>
 </body>
