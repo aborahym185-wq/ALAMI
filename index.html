@@ -2,18 +2,78 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>تطبيق الزكاة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALAMI | العالمي</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;min-height:100vh}
+header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#f59e0b,#f97316)}
+header h1{margin:0;font-size:32px;letter-spacing:2px}
+header p{margin:5px 0 0;opacity:.9}
+.container{max-width:500px;margin:-10px auto 30px;padding:0 15px}
+.card{background:#1e293b;border-radius:20px;padding:20px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card h2{margin:0 0 15px;font-size:20px;color:#fbbf24}
+label{display:block;margin:12px 0 5px;color:#cbd5e1;font-size:14px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#f59e0b}
+button{width:100%;padding:14px;margin-top:20px;border:none;border-radius:12px;background:#f59e0b;color:#000;font-size:18px;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+.result{background:#022c22;border:1px solid #10b981;border-radius:15px;padding:15px;margin-top:20px;text-align:center;display:none}
+.result b{font-size:28px;color:#34d399}
+.small{font-size:12px;color:#94a3b8;text-align:center;margin-top:10px}
+.footer{text-align:center;color:#64748b;font-size:13px;padding:20px}
+</style>
 </head>
-<body style="text-align:center;font-family:sans-serif;background:#f7f7f7;padding:20px">
-<h2>حاسبة الزكاة الذكية</h2>
-<input id="money" type="number" placeholder="المبلغ بالجنيه" style="padding:10px;width:80%">
-<br><br>
-<button onclick="calc()" style="background:#0d7a4a;color:white;padding:12px 20px;border:none;border-radius:10px">احسب زكاتي</button>
-<h3 id="result"></h3>
+<body>
+<header>
+<h1>ALAMI</h1>
+<p>العالمي - حاسبة الزكاة والمال</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>💰 حاسبة الزكاة</h2>
+<label>إجمالي المال الذي مر عليه سنة (جنيه)</label>
+<input type="number" id="money" placeholder="مثال: 100000">
+<label>نوع الحساب</label>
+<select id="type">
+<option value="money">مال / ذهب / تجارة - 2.5%</option>
+<option value="gold">ذهب - احسب بالجرام</option>
+</select>
+<label id="goldLabel" style="display:none">سعر جرام الذهب اليوم</label>
+<input type="number" id="goldPrice" placeholder="مثال: 5000" style="display:none">
+<button onclick="calc()">احسب الزكاة الآن</button>
+<div class="result" id="result">
+<p style="margin:0">الزكاة المستحقة عليك</p>
+<b id="zakat">0</b>
+<p style="margin:5px 0 0">جنيه مصري</p>
+</div>
+</div>
+
+<div class="card">
+<h2>📊 نصاب الزكاة</h2>
+<p style="color:#cbd5e1;line-height:1.8;font-size:15px">
+النصاب = 85 جرام ذهب.<br>
+لو فلوسك أقل من سعر 85 جرام ذهب، مفيش عليك زكاة.<br>
+لو أكتر، عليك 2.5% من إجمالي المال.
+</p>
+</div>
+<p class="small">صدقة جارية - انشر التطبيق وخد الأجر</p>
+</div>
+
+<div class="footer">Made by ALAMI © 2026</div>
+
 <script>
+document.getElementById('type').addEventListener('change',function(){
+let show = this.value==='gold';
+document.getElementById('goldPrice').style.display = show ? 'block' : 'none';
+document.getElementById('goldLabel').style.display = show ? 'block' : 'none';
+});
 function calc(){
-let m=document.getElementById('money').value;
-document.getElementById('result').innerText="زكاتك = "+(m*0.025)+" جنيه";
+let m = parseFloat(document.getElementById('money').value) || 0;
+let z = m * 0.025;
+document.getElementById('zakat').innerText = z.toLocaleString('ar-EG');
+document.getElementById('result').style.display = 'block';
 }
 </script>
 </body>
