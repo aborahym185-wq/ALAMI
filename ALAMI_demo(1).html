@@ -1,5 +1,116 @@
-<!doctype html><n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALAMI | عالمي</title><style>
-:root{--pink:#ff36c7;--purple:#9b5cff;--blue:#42d9ff;--bg:#090611;--panel:#171023;--muted:#b9abc9}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#321044 0,transparent 35%),var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:900px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:28px;font-weight:900;letter-spacing:1px;color:var(--pink);text-shadow:0 0 18px #ff36c7}.tag{color:var(--muted);font-size:13px}.hero{margin:24px 0;padding:24px;border:1px solid #713c83;border-radius:24px;background:linear-gradient(135deg,#25112e,#11101d 70%);box-shadow:0 0 30px #a52b8b33}.hero h1{margin:0 0 8px;font-size:30px}.hero p{color:#d7c9e5;line-height:1.8}.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:bold;cursor:pointer;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;box-shadow:0 0 18px #ff36c755}.btn.secondary{background:#261a34;border:1px solid #704b83;box-shadow:none}.section-title{margin:26px 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:linear-gradient(145deg,#21152d,#110d19);border:1px solid #51305f;border-radius:20px;padding:16px}.avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#ff36c7,#7d4bff);box-shadow:0 0 18px #ff36c766;margin-bottom:10px}.card h3{margin:6px 0}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.chat{margin-top:18px;display:none}.messages{height:300px;overflow:auto;background:#100b18;border:1px solid #493052;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.6}.mine{align-self:flex-start;background:#40205a}.theirs{align-self:flex-end;background:#242034;border:1px solid #75417d}.composer{display:flex;gap:8px;margin-top:10px}.composer input,.field{min-width:0;flex:1;background:#100b18;border:1px solid #583b66;border-radius:12px;padding:12px;color:white}.field{width:100%;margin:7px 0}.notice{font-size:12px;color:#c7b8d5;margin-top:14px;line-height:1.7}.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:18px}.modalbox{width:min(440px,100%);background:#1a1025;border:1px solid #9c50a7;border-radius:22px;padding:20px}.x{float:left;background:none;color:white;border:0;font-size:22px;cursor:pointer}
-</style></head><body><main class="wrap"><header class="top"><div><div class="logo">✦ ALAMI</div><div class="tag">عالمي — عالمك، شخصياتك</div></div><button class="btn secondary" onclick="openCreate()">＋ شخصية جديدة</button></header><section class="hero"><h1>أهلاً بيك في عالمك ✨</h1><p>اصنع شخصيات ذكاء اصطناعي بطباع وأسماء مختلفة، وابدأ محادثة خاصة مع كل شخصية.</p><div class="row"><button class="btn" onclick="openCreate()">ابدأ إنشاء شخصية</button><span class="muted">نسخة تجريبية للتصميم والتفاعل</span></div></section><h2 class="section-title">شخصياتك</h2><section class="cards" id="cards"><article class="card" onclick="chatWith('سارة','🌸')"><div class="avatar">🌸</div><h3>سارة</h3><div class="muted">حنونة ومرحة · مصرية</div><p class="muted">اضغط لفتح المحادثة</p></article><article class="card" onclick="chatWith('الحكيم','🧠')"><div class="avatar" style="background:linear-gradient(135deg,#35dfff,#654dff)">🧠</div><h3>الحكيم</h3><div class="muted">هادئ ويحب التفكير</div><p class="muted">اضغط لفتح المحادثة</p></article></section><section class="chat card" id="chat"><div class="row" style="justify-content:space-between"><div><h2 id="chatTitle" style="margin:0">محادثة</h2><span class="muted">تجربة واجهة — الردود تجريبية وليست ذكاءً اصطناعياً متصلاً</span></div><button class="btn secondary" onclick="closeChat()">إغلاق</button></div><div class="messages" id="messages"><div class="bubble theirs">أهلاً بيك! أنا شخصية تجريبية في عالمي 😊</div></div><div class="composer"><input id="msg" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter')sendMsg()"><button class="btn" onclick="sendMsg()">إرسال</button></div></section><p class="notice">تنبيه: دي نسخة أولية تعمل داخل المتصفح. إنشاء الشخصيات والمحادثة هنا للتجربة فقط؛ لا يوجد حتى الآن خادم أو ذاكرة دائمة أو اتصال بنموذج ذكاء اصطناعي أو خدمة صوتية.</p></main><div class="modal" id="modal"><div class="modalbox"><button class="x" onclick="closeCreate()">×</button><h2>اصنع شخصية جديدة</h2><label class="muted">اسم الشخصية</label><input class="field" id="newName" placeholder="مثلاً: ليلى"><label class="muted">وصف الشخصية</label><input class="field" id="newDesc" placeholder="مثلاً: مرحة وبتتكلم بالمصري"><label class="muted">رمز الشخصية</label><select class="field" id="newEmoji"><option>💜</option><option>🌸</option><option>⭐</option><option>🦋</option><option>🤖</option></select><button class="btn" style="width:100%;margin-top:8px" onclick="addCharacter()">إنشاء الشخصية</button></div></div><script>
-let current='';function openCreate(){document.getElementById('modal').style.display='flex'}function closeCreate(){document.getElementById('modal').style.display='none'}function addCharacter(){let n=document.getElementById('newName').value.trim();if(!n){alert('اكتب اسم الشخصية الأول');return}let d=document.getElementById('newDesc').value.trim()||'شخصية جديدة';let e=document.getElementById('newEmoji').value;let c=document.createElement('article');c.className='card';c.innerHTML=`<div class="avatar">${e}</div><h3></h3><div class="muted"></div><p class="muted">اضغط لفتح المحادثة</p>`;c.querySelector('h3').textContent=n;c.querySelector('.muted').textContent=d;c.onclick=()=>chatWith(n,e);document.getElementById('cards').appendChild(c);closeCreate();document.getElementById('newName').value='';document.getElementById('newDesc').value=''}function chatWith(n,e){current=n;document.getElementById('chatTitle').textContent=e+' '+n;document.getElementById('chat').style.display='block';document.getElementById('messages').innerHTML=`<div class="bubble theirs">أهلاً بيك! أنا ${n}، سعيدة إني اتعرفت عليك 😊</div>`;document.getElementById('chat').scrollIntoView({behavior:'smooth'})}function closeChat(){document.getElementById('chat').style.display='none'}function sendMsg(){let i=document.getElementById('msg'),v=i.value.trim();if(!v)return;let m=document.getElementById('messages');let a=document.createElement('div');a.className='bubble mine';a.textContent=v;m.appendChild(a);i.value='';let b=document.createElement('div');b.className='bubble theirs';b.textContent='وصلتني رسالتك ❤️ في النسخة الكاملة هقدر أرد عليك بذكاء وأفتكر تفضيلاتك.';m.appendChild(b);m.scrollTop=m.scrollHeight}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALAMI - عالمي</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0a0a12;color:#fff;min-height:100vh}
+.top{padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:28px}
+.logo span{color:#ff3d8a}
+.card{margin:10px 18px;background:#181826;border-radius:22px;padding:18px;border:1px solid #2a2a3d}
+h2{margin:0 0 14px}
+label{font-size:13px;color:#bbb;display:block;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:13px;border:1px solid #333;background:#0f0f1a;color:#fff;font-size:16px}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(90deg,#ff3d8a,#a855f7);color:#fff;font-size:17px;font-weight:800;margin-top:18px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:9px 14px;border-radius:20px;border:1px solid #444;background:#0f0f1a;color:#fff;cursor:pointer}
+.pill.on{background:#ff3d8a;border-color:#ff3d8a}
+#chatPage{display:none}
+.msgs{height:52vh;overflow:auto;padding:10px 18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:15px;white-space:pre-line}
+.me{align-self:flex-start;background:#ff3d8a}
+.ai{align-self:flex-end;background:#22223a}
+.bar{display:flex;gap:8px;padding:12px}
+.bar input{flex:1}
+.bar button{padding:12px 16px;border-radius:13px;border:none;background:#ff3d8a;color:#fff;font-weight:800}
+.small{font-size:12px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="createPage">
+<div class="top"><div class="logo">AL<span>AMI</span> <small style="font-size:13px;color:#aaa">عالمي</small></div><div>☰</div></div>
+<div class="card">
+<h2>✨ إنشاء الشخصية</h2>
+<label>اسم الشخصية</label>
+<input id="cName" placeholder="مثال: ليان" value="ليان">
+<label>نوع الشخصية</label>
+<div class="pills">
+<button class="pill on" onclick="pick(this,'gender','بنت')">👧 بنت</button>
+<button class="pill" onclick="pick(this,'gender','ولد')">👦 ولد</button>
+<button class="pill" onclick="pick(this,'gender','صاحب')">🧑 صاحب</button>
+<button class="pill" onclick="pick(this,'gender','صاحبة')">👩 صاحبة</button>
+<button class="pill" onclick="pick(this,'gender','عجوز')">👴 عجوز</button>
+<button class="pill" onclick="pick(this,'gender','حبيبة')">💗 حبيبة</button>
+</div>
+<label>اللغة</label>
+<select id="lang"><option>العربية</option><option>English</option><option>العربية + English</option></select>
+<label>نمط الشخصية</label>
+<div class="pills">
+<button class="pill on" onclick="pick(this,'style','رقيقة وحنونة')">💗 رقيقة وحنونة</button>
+<button class="pill" onclick="pick(this,'style','مرحة')">😄 مرحة</button>
+<button class="pill" onclick="pick(this,'style','هادئة وحكيمة')">🧠 هادئة وحكيمة</button>
+<button class="pill" onclick="pick(this,'style','عملية')">💼 عملية</button>
+</div>
+<button class="btn" onclick="createChar()">إنشاء الشخصية →</button>
+<p class="small">شخصيتك هتفضل فاكراك - زكاة، قرآن، شغل، أي حاجة</p>
+</div>
+</div>
+
+<div id="chatPage">
+<div class="top"><div id="chatTitle">ليان 💗</div><button onclick="back()" style="background:#222;color:#fff;border:none;padding:8px 12px;border-radius:10px">↩ رجوع</button></div>
+<div class="msgs" id="msgs"></div>
+<div style="padding:0 18px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="pill" onclick="ask('عليا زكاة كام؟')">💰 احسب زكاتي</button>
+<button class="pill" onclick="ask('علمني قرآن')">📖 قرآن</button>
+<button class="pill" onclick="ask('ساعدني في الشغل')">💼 شغل</button>
+</div>
+<div class="bar"><input id="inp" placeholder="اسأل على اي حاجة..."><button onclick="send()">إرسال</button></div>
+</div>
+
+<script>
+let gender='بنت', style='رقيقة وحنونة', myChar='ليان';
+function pick(el,type,val){
+el.parentElement.querySelectorAll('.pill').forEach(b=>b.classList.remove('on'));
+el.classList.add('on');
+if(type=='gender') gender=val; else style=val;
+}
+function createChar(){
+myChar=document.getElementById('cName').value||'ليان';
+localStorage.setItem('alami_char',myChar);
+localStorage.setItem('alami_style',style);
+document.getElementById('createPage').style.display='none';
+document.getElementById('chatPage').style.display='block';
+document.getElementById('chatTitle').innerText=myChar+' - '+style;
+addAI('أهلاً بيك ❤️ أنا '+myChar+'، شخصيتك الجديدة، '+style+'. اسألني على أي حاجة، زكاة، قرآن، شغل، أي حاجة وأنا أساعدك زي ميتا وجي بي تي.');
+}
+function back(){document.getElementById('chatPage').style.display='none';document.getElementById('createPage').style.display='block';}
+function addAI(t){let d=document.createElement('div');d.className='m ai';d.innerText=t;document.getElementById('msgs').appendChild(d);document.getElementById('msgs').scrollTop=9999;}
+function addMe(t){let d=document.createElement('div');d.className='m me';d.innerText=t;document.getElementById('msgs').appendChild(d);}
+function ask(t){document.getElementById('inp').value=t;send();}
+function send(){
+let inp=document.getElementById('inp');let q=inp.value.trim();if(!q)return;
+addMe(q);inp.value='';
+setTimeout(()=>{addAI(reply(q))},500);
+}
+function reply(q){
+let low=q.toLowerCase();
+let num=q.match(/\d+/);
+if(low.includes('زكاة')||low.includes('زكاه')){
+if(num){let m=parseInt(num[0]);let z=m*0.025;return 'حسبتهالك 💰\nلو معاك '+m+' وعدى عليها سنة وعدت النصاب، زكاتك = '+z+'\nيعني 2.5% بس. ولو عايز تحسب الدهب قولي معاك كام جرام.';}
+return 'قولي معاك كام؟ مثال: معايا 100000، وأنا أحسبهالك على طول. نصاب الدهب 85 جرام، ونصاب الفضة 595 جرام.';
+}
+if(low.includes('دهب')||low.includes('ذهب')) return 'نصاب الدهب 85 جرام. لو معاك 85 جرام أو أكتر وعدى عليهم سنة، زكاتك 2.5% من قيمتهم. قولي معاك كام جرام وأنا أحسبهالك.';
+if(low.includes('قرآن')||low.includes('قران')) return 'طبعاً 📖 تحب نبدأ منين؟ ممكن أعلمك سورة الفاتحة، أو أشرحلك آية، أو أحفظك كل يوم آية جديدة. قولي: علمني سورة الفاتحة.';
+if(low.includes('فاتحة')) return 'سورة الفاتحة:\nبسم الله الرحمن الرحيم، الحمد لله رب العالمين، الرحمن الرحيم، مالك يوم الدين، إياك نعبد وإياك نستعين، اهدنا الصراط المستقيم، صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين. آمين ❤️';
+if(low.includes('شغل')||low.includes('عمل')) return 'أنا معاك في الشغل 💼 قولي بتشتغل في ايه؟ عايز أكتبلك بوست؟ أعملك حسابات؟ أعملك خطة؟ قولي وأنا أساعدك.';
+if(low.includes('مين انت')||low.includes('اسمك')) return 'أنا '+myChar+'، شخصيتك اللي انت عملتها، '+style+'، وأنا فاكراك وهفضل معاك. اسألني على أي حاجة.';
+if(low.includes('سلام')||low.includes('ازيك')||low.includes('عامل')) return 'الحمد لله بخير وانت عامل ايه؟ ❤️ مبسوط انك رجعت تكلمني. تحب أساعدك في ايه النهاردة؟ زكاة ولا قرآن ولا شغل؟';
+return 'فهمتك ❤️ أنا '+myChar+' معاك. انت قصدك "'+q+'"? قولي تفاصيل أكتر وأنا أساعدك فيه على طول، سواء زكاة أو حسابات أو قرآن أو شغل أو أي سؤال.';
+}
+</script>
+</body>
+</html>
